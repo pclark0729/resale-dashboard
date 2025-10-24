@@ -1,20 +1,33 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import DashboardLayout from "@/components/DashboardLayout";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Products from "./pages/Products";
+import Inventory from "./pages/Inventory";
+import Schedule from "./pages/Schedule";
+import Analytics from "./pages/Analytics";
+import Insights from "./pages/Insights";
+import Scripts from "./pages/Scripts";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <DashboardLayout>
+      <Switch>
+        <Route path={"/"} component={Home} />
+        <Route path={"/products"} component={Products} />
+        <Route path={"/inventory"} component={Inventory} />
+        <Route path={"/schedule"} component={Schedule} />
+        <Route path={"/analytics"} component={Analytics} />
+        <Route path={"/insights"} component={Insights} />
+        <Route path={"/scripts"} component={Scripts} />
+        <Route path={"/404"} component={NotFound} />
+        <Route component={NotFound} />
+      </Switch>
+    </DashboardLayout>
   );
 }
 
